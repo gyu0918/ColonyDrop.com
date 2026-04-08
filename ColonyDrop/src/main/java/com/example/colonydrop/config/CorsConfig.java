@@ -1,4 +1,4 @@
-package com.app.medibear.config;
+package com.example.colonydrop.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.*;

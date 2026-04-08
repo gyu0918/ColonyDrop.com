@@ -1,4 +1,4 @@
-package com.app.medibear.config.security.oauth2.provider;
+package com.example.colonydrop.config.security.oauth2.provider;
 
 import java.util.Map;
 

@@ -1,4 +1,4 @@
-package com.app.medibear.config;
+package com.example.colonydrop.config;
 
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.server.WebServerFactoryCustomizer;

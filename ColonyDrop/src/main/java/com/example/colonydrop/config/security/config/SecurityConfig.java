@@ -1,4 +1,4 @@
-package com.app.medibear.config.security.config;
+package com.example.colonydrop.config.security.config;
 
 
 //import com.app.medibear.config.security.handler.OAuth2SuccessHandler;

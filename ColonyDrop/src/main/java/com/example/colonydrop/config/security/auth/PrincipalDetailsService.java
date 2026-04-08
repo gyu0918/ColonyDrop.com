@@ -1,4 +1,4 @@
-package com.app.medibear.config.security.auth;
+package com.example.colonydrop.config.security.auth;
 
 
 

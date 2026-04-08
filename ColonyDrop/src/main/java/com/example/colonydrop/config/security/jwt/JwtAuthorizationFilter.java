@@ -1,4 +1,4 @@
-package com.app.medibear.config.security.jwt;
+package com.example.colonydrop.config.security.jwt;
 
 import com.app.medibear.config.security.auth.PrincipalDetails;
 import com.app.medibear.config.security.oauth2.JwtProperties;

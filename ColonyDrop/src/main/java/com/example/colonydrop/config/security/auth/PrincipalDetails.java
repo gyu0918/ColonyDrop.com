@@ -1,7 +1,7 @@
-package com.app.medibear.config.security.auth;
+package com.example.colonydrop.config.security.auth;
 
 
-import com.app.medibear.entity.Member;
+
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.oauth2.core.user.OAuth2User;

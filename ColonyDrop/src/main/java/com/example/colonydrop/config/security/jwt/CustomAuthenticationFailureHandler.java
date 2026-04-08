@@ -1,4 +1,4 @@
-package com.app.medibear.config.security.jwt;
+package com.example.colonydrop.config.security.jwt;
 
 
 import com.fasterxml.jackson.databind.ObjectMapper;
