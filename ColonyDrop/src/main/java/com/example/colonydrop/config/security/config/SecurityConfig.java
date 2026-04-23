@@ -2,14 +2,15 @@ package com.example.colonydrop.config.security.config;
 
 
 //import com.app.medibear.config.security.handler.OAuth2SuccessHandler;
-import com.app.medibear.config.security.jwt.CustomAuthenticationFailureHandler;
-import com.app.medibear.config.security.jwt.JwtAuthenticationEntryPoint;
-import com.app.medibear.config.security.jwt.JwtAuthenticationFilter;
-import com.app.medibear.config.security.jwt.JwtAuthorizationFilter;
+import com.example.colonydrop.config.security.jwt.CustomAuthenticationFailureHandler;
+import com.example.colonydrop.config.security.jwt.JwtAuthenticationEntryPoint;
+import com.example.colonydrop.config.security.jwt.JwtAuthenticationFilter;
+import com.example.colonydrop.config.security.jwt.JwtAuthorizationFilter;
 //import com.app.medibear.config.security.oauth2.CustomOAuth2UserService;
-import com.app.medibear.config.security.oauth2.JwtProperties;
-import com.app.medibear.repository.MemberRepository;
+import com.example.colonydrop.config.security.oauth2.JwtProperties;
+
 //import com.app.medibear.utils.GetUrlToImage;
+import com.example.colonydrop.repository.member.MemberRepository;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.context.annotation.Bean;

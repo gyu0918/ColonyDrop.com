@@ -1,13 +1,15 @@
 package com.example.colonydrop.config.security.jwt;
 
-import com.app.medibear.config.security.auth.PrincipalDetails;
+import com.example.colonydrop.config.security.auth.PrincipalDetails;
 
-import com.app.medibear.config.security.oauth2.JwtProperties;
-import com.app.medibear.entity.Member;
+import com.example.colonydrop.config.security.oauth2.JwtProperties;
+
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+//import com.fasterxml.jackson.databind.ObjectMapper;
+import com.example.colonydrop.entity.member.Member;
+import tools.jackson.databind.ObjectMapper;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -51,13 +53,13 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
             ObjectMapper mapper = new ObjectMapper();
             Member user = mapper.readValue(request.getInputStream(), Member.class);
 
-            System.out.println("아이디 " + user.getEmail() + "  비밀번호 =" + user.getPassword());
+            System.out.println("아이디 " + user.getMemberId() + "  비밀번호 =" + user.getMemberPw());
 //            if (stringRedisTemplate.opsForValue().get(user.getMemberId()) != null){
 //                System.out.println(" 들어오는지 확인!!" );
 //                throw new AuthenticationServiceException("이미 로그인된 계정입니다. 다른 아이디로 로그인하세요.");
 //            }
             //토큰 생성   -> 로그인시 아이디를 지금 이메일로 해놔서 getEmail하는것 원래 아이디
-            UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(user.getEmail(), user.getPassword());
+            UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(user.getMemberId(), user.getMemberPw());
 
             //이부분이 실제로 인증이 수행되는 핵심
             //1. Spring Security는 내부적으로 UserDetailsService를 호출해 DB에서 유저 정보를 찾는다.

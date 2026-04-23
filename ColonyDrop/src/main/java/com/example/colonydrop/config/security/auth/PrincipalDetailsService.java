@@ -2,8 +2,10 @@ package com.example.colonydrop.config.security.auth;
 
 
 
-import com.app.medibear.entity.Member;
-import com.app.medibear.repository.MemberRepository;
+
+import com.example.colonydrop.entity.member.Member;
+
+import com.example.colonydrop.repository.member.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -18,7 +20,7 @@ public class PrincipalDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String memberId) throws UsernameNotFoundException {
-        Member userEntity = memberRepository.findByEmail(memberId);
+        Member userEntity = memberRepository.findByMemberId(memberId);
 
         if (userEntity == null) {
             throw new UsernameNotFoundException("해당 사용자를 찾을 수 없습니다: " + memberId);

@@ -2,6 +2,7 @@ package com.example.colonydrop.config.security.auth;
 
 
 
+import com.example.colonydrop.entity.member.Member;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.oauth2.core.user.OAuth2User;
@@ -40,13 +41,13 @@ public class PrincipalDetails implements UserDetails, OAuth2User {
     // 비밀번호
     @Override
     public String getPassword() {
-        return member.getPassword();
+        return member.getMemberPw();
     }
 
     // 사용자 id 가 지금 email이다.
     @Override
     public String getUsername() {
-        return member.getEmail();
+        return member.getMemberId();
     }
 
     // 계정 만료 여부
@@ -82,7 +83,7 @@ public class PrincipalDetails implements UserDetails, OAuth2User {
     @Override
     public String getName() {
         // unique한 사용자 식별자 (보통 providerId 또는 username 사용)
-        return member.getName();
+        return member.getMemberId();
     }
 
     //소셜 로그인쪽

@@ -1,14 +1,15 @@
 package com.example.colonydrop.config.security.jwt;
 
-import com.app.medibear.config.security.auth.PrincipalDetails;
-import com.app.medibear.config.security.oauth2.JwtProperties;
-import com.app.medibear.entity.Member;
-import com.app.medibear.repository.MemberRepository;
+import com.example.colonydrop.config.security.auth.PrincipalDetails;
+import com.example.colonydrop.config.security.oauth2.JwtProperties;
+
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 
 import com.auth0.jwt.exceptions.TokenExpiredException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+
+import com.example.colonydrop.entity.member.Member;
+import com.example.colonydrop.repository.member.MemberRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,6 +19,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -96,7 +98,7 @@ public class JwtAuthorizationFilter extends BasicAuthenticationFilter {
             System.out.println(" 인가쪽 제대로 시행된다는거지");
             System.out.println("memberId = " + memberId);
 
-            Member userEntity = memberRepository.findByEmail(memberId);
+            Member userEntity = memberRepository.findByMemberId(memberId);
             PrincipalDetails principalDetails = new PrincipalDetails(userEntity);
 
             Authentication authentication =
